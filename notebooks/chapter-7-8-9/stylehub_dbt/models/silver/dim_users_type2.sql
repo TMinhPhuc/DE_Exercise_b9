@@ -1,0 +1,20 @@
+select
+    scd_id as user_key,
+    id as user_id,
+    first_name,
+    last_name,
+    gender,
+    age,
+    street_address,
+    city,
+    state,
+    country,
+    traffic_source,
+    latitude,
+    longitude,
+    email,
+    postal_code,
+    valid_from,
+    valid_to,
+    valid_to is null as is_current
+from {{ ref('users_snapshot') }}

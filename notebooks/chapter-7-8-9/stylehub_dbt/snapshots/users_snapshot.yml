@@ -1,0 +1,29 @@
+snapshots:
+  - name: users_snapshot
+    relation: ref('users_latest')
+    config:
+      unique_key: id
+      strategy: check
+      schema: snapshot
+      # Chọn các cột thuộc tính hồ sơ, liên hệ, địa chỉ và nguồn truy cập (first_name, last_name, gender, age, email, street_address, city, state, country, postal_code, latitude, longitude, traffic_source) vì đây là các thông tin nghiệp vụ của người dùng có thể thay đổi theo thời gian.
+      # Loại bỏ cột id (khóa chính unique_key), created_at (thời gian tạo cố định) và updated_at (cột metadata thời gian của hệ thống, không cần thiết khi dùng chiến lược check).
+      check_cols:
+        - first_name
+        - last_name
+        - gender
+        - age
+        - street_address
+        - city
+        - state
+        - country
+        - traffic_source
+        - latitude
+        - longitude
+        - email
+        - postal_code
+      updated_at: updated_at
+      snapshot_meta_column_names:
+        dbt_valid_from: valid_from
+        dbt_valid_to: valid_to
+        dbt_scd_id: scd_id
+        dbt_updated_at: snapshot_updated_at
